@@ -1,0 +1,12 @@
+{
+  "id": 9001,
+  "name": "alpha",
+  "full_name": "example/alpha",
+  "description": "A small example library for testing.",
+  "html_url": "https://github.com/example/alpha",
+  "archived": false,
+  "stargazers_count": 1200,
+  "open_issues_count": 35,
+  "pushed_at": "2026-04-12T10:00:00Z",
+  "language": "Ruby"
+}

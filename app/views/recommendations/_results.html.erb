@@ -1,0 +1,12 @@
+<% if recommendations.empty? %>
+  <div class="rounded-md border border-slate-200 bg-white p-6 text-slate-700">
+    <p class="font-medium">No strong matches found.</p>
+    <p class="mt-1 text-sm text-slate-600">Try widening your inputs — a different language, or a longer time commitment.</p>
+  </div>
+<% else %>
+  <div class="space-y-6">
+    <% recommendations.each do |rec| %>
+      <%= render "card", rec: rec %>
+    <% end %>
+  </div>
+<% end %>

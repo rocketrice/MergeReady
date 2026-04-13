@@ -1,0 +1,12 @@
+{
+  "id": 9003,
+  "name": "gamma",
+  "full_name": "example/gamma",
+  "description": "An archived repo that should be filtered out.",
+  "html_url": "https://github.com/example/gamma",
+  "archived": true,
+  "stargazers_count": 50,
+  "open_issues_count": 2,
+  "pushed_at": "2024-01-01T00:00:00Z",
+  "language": "Ruby"
+}

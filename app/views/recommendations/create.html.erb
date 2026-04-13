@@ -1,0 +1,11 @@
+<% content_for :title, "MergeReady — your recommendations" %>
+
+<section class="mb-8">
+  <h1 class="text-2xl font-bold tracking-tight text-slate-900">Your recommendations</h1>
+  <p class="mt-1 text-sm text-slate-600"><%= @summary %></p>
+  <%= link_to "Start a new search", root_path, class: "mt-3 inline-block text-sm font-medium text-emerald-700 hover:text-emerald-800" %>
+</section>
+
+<%= turbo_frame_tag "results" do %>
+  <%= render "results", recommendations: @recommendations %>
+<% end %>

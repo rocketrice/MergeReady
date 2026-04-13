@@ -1,0 +1,58 @@
+<% content_for :title, "MergeReady — find open source issues you can actually merge" %>
+
+<section class="mb-10">
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+    Find an open source issue you can actually merge.
+  </h1>
+  <p class="mt-3 max-w-2xl text-lg text-slate-600">
+    Tell us what you know and how much time you have. We'll surface a small set of real,
+    active GitHub issues you can realistically finish and ship.
+  </p>
+</section>
+
+<% if @error.present? %>
+  <div class="mb-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+    <%= @error %>
+  </div>
+<% end %>
+
+<%= form_with url: recommendations_path, method: :post, local: true, data: { turbo_frame: "results" }, class: "space-y-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm" do |f| %>
+  <div>
+    <%= f.label :language, class: "block text-sm font-medium text-slate-800" %>
+    <%= f.select :language,
+          options_for_select(@languages.map { |l| [l.capitalize, l] }, params[:language] || "ruby"),
+          {},
+          class: "mt-1 block w-full rounded-md border-slate-300 bg-white py-2 px-3 text-slate-900 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" %>
+  </div>
+
+  <fieldset>
+    <legend class="text-sm font-medium text-slate-800">Experience level</legend>
+    <div class="mt-2 flex gap-4">
+      <% MergeReady::EXPERIENCE_LEVELS.each do |level| %>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+          <%= f.radio_button :experience, level, checked: (params[:experience] || "beginner") == level, class: "text-emerald-600 focus:ring-emerald-500" %>
+          <%= level.capitalize %>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="text-sm font-medium text-slate-800">Time commitment</legend>
+    <div class="mt-2 flex gap-4">
+      <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+        <%= f.radio_button :time_commitment, "short", checked: (params[:time_commitment] || "short") == "short", class: "text-emerald-600 focus:ring-emerald-500" %>
+        Short (1–3 hours)
+      </label>
+      <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+        <%= f.radio_button :time_commitment, "longer", checked: params[:time_commitment] == "longer", class: "text-emerald-600 focus:ring-emerald-500" %>
+        Longer (a weekend)
+      </label>
+    </div>
+  </fieldset>
+
+  <%= f.submit "Find issues",
+        class: "inline-flex justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 cursor-pointer" %>
+<% end %>
+
+<%= turbo_frame_tag "results", class: "mt-10 block" %>

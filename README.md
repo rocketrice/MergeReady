@@ -14,7 +14,7 @@ score, and uses an LLM to turn the top 5 issues into plain-English starting poin
 ## Quick start (Docker Compose)
 
 ```bash
-git clone https://github.com/<your-fork>/MergeReady.git
+git clone https://github.com/rocketrice/MergeReady.git
 cd MergeReady
 cp .env.example .env   # fill in GITHUB_TOKEN and OPENAI_API_KEY
 docker compose up --build

@@ -1,0 +1,12 @@
+{
+  "id": 9002,
+  "name": "beta",
+  "full_name": "example/beta",
+  "description": "A second example library used in tests.",
+  "html_url": "https://github.com/example/beta",
+  "archived": false,
+  "stargazers_count": 340,
+  "open_issues_count": 18,
+  "pushed_at": "2026-04-10T09:00:00Z",
+  "language": "Ruby"
+}

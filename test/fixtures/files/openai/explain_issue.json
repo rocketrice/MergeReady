@@ -1,0 +1,17 @@
+{
+  "id": "chatcmpl-test",
+  "object": "chat.completion",
+  "created": 1715000000,
+  "model": "gpt-4o-mini",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"repo_summary\":\"Alpha is a small example library for demos.\",\"issue_plain_english\":\"The README has a typo on line 12. Update the wording to match the rest of the document.\",\"starter_hints\":[\"Open README.md\",\"Search for the misspelled word\",\"Run the docs preview to confirm the fix\"]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150}
+}

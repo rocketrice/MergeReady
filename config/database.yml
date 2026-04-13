@@ -1,0 +1,41 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DATABASE_HOST", "db") %>
+  port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
+  username: <%= ENV.fetch("DATABASE_USER", "mergeready") %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD", "mergeready") %>
+
+development:
+  <<: *default
+  database: mergeready_development
+
+test:
+  <<: *default
+  database: mergeready_test
+
+production:
+  primary:
+    <<: *default
+    database: mergeready_production
+    username: mergeready
+    password: <%= ENV["MERGEREADY_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *default
+    database: mergeready_production_cache
+    username: mergeready
+    password: <%= ENV["MERGEREADY_DATABASE_PASSWORD"] %>
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: mergeready_production_queue
+    username: mergeready
+    password: <%= ENV["MERGEREADY_DATABASE_PASSWORD"] %>
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: mergeready_production_cable
+    username: mergeready
+    password: <%= ENV["MERGEREADY_DATABASE_PASSWORD"] %>
+    migrations_paths: db/cable_migrate
