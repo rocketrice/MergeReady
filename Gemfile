@@ -42,6 +42,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "webmock", "~> 3.23"
-  gem "mocha", "~> 2.4"
+  gem "mocha", "~> 3.1"
   gem "minitest-reporters", "~> 1.6"
 end
