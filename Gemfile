@@ -10,7 +10,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "tailwindcss-rails"
 
-gem "octokit", "~> 9.0"
+gem "octokit", "~> 10.0"
 gem "ruby-openai", "~> 7.0"
 gem "concurrent-ruby", "~> 1.2"
 
